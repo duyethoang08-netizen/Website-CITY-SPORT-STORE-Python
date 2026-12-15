@@ -63,7 +63,7 @@ def init_db():
             """, [
                 ("Home Jersey", 1500000, "home.jpg"),
                 ("Away Jersey", 1400000, "away.jpg"),
-                ("Training Shirt", 900000, "training.jpg")
+                ("Khăn", 500000, "khăn.jpg")
             ])
 
 
