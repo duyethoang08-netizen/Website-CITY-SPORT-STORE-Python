@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CITY Sport Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="mcfc-admin">
+
+    <!-- Header -->
+    <header class="mcfc-admin-header">
+        <a href="{{ url_for('home') }}" class="mcfc-admin-brand">
+            <span class="mcfc-brand-mark"> <img
+        src="{{ url_for('static', filename='images/logo-city.png') }}"
+        alt="Manchester City Logo"
+        class="mcfc-brand-logo"
+    ></span>
+            <span>
+                <strong>CITY SPORT STORE</strong>
+                <small>ADMINISTRATION PORTAL</small>
+            </span>
+        </a>
+        <nav class="mcfc-admin-nav">
+            <a href="{{ url_for('home') }}">Trang chủ</a>
+            <a href="{{ url_for('logout') }}" class="mcfc-logout">Đăng xuất</a>
+        </nav>
+    </header>
+
+    <main class="mcfc-admin-main">
+
+        <!-- Welcome -->
+        <section class="mcfc-welcome">
+            <div>
+                <p class="mcfc-eyebrow">MANCHESTER CITY STORE MANAGEMENT</p>
+                <h1>Trung tâm quản trị</h1>
+                <p>Quản lý sản phẩm, đơn hàng và hoạt động cửa hàng.</p>
+            </div>
+            <span class="mcfc-admin-badge">ADMIN</span>
+        </section>
+
+        <!-- Statistics -->
+        <section class="mcfc-stats">
+            <article class="mcfc-stat-card">
+                <div class="mcfc-stat-top">
+                    <span class="mcfc-stat-icon">▦</span>
+                    <span class="mcfc-stat-caption">SẢN PHẨM</span>
+                </div>
+                <h2>{{ total_products }}</h2>
+                <p>Tổng số sản phẩm đang quản lý</p>
+            </article>
+
+            <article class="mcfc-stat-card">
+                <div class="mcfc-stat-top">
+                    <span class="mcfc-stat-icon">🛒</span>
+                    <span class="mcfc-stat-caption">ĐƠN HÀNG</span>
+                </div>
+                <h2>{{ total_orders }}</h2>
+                <p>Tổng số đơn hàng đã ghi nhận</p>
+            </article>
+
+            <article class="mcfc-stat-card mcfc-stat-revenue">
+                <div class="mcfc-stat-top">
+                    <span class="mcfc-stat-icon">₫</span>
+                    <span class="mcfc-stat-caption">TỔNG GIÁ TRỊ ĐƠN</span>
+                </div>
+                <h2>{{ "{:,.0f}".format(revenue) }} <small>VNĐ</small></h2>
+                <p>Tổng giá trị các đơn hàng</p>
+            </article>
+        </section>
+
+        <!-- Add product -->
+        <section class="mcfc-admin-panel" id="add-product">
+            <div class="mcfc-panel-heading">
+                <div>
+                    <p class="mcfc-eyebrow">PRODUCT MANAGEMENT</p>
+                    <h2>Thêm sản phẩm mới</h2>
+                </div>
+                <span class="mcfc-panel-number">01</span>
+            </div>
+
+            <form action="{{ url_for('add_product') }}" method="POST" class="mcfc-add-form">
+                <div class="mcfc-field">
+                    <label for="new-name">Tên sản phẩm</label>
+                    <input id="new-name" type="text" name="name"
+                           placeholder="Ví dụ: Manchester City Home Jersey" required>
+                </div>
+                <div class="mcfc-field">
+                    <label for="new-price">Giá sản phẩm (VNĐ)</label>
+                    <input id="new-price" type="number" name="price"
+                           min="1" placeholder="1500000" required>
+                </div>
+                <div class="mcfc-field">
+                    <label for="new-image">Tên file hình ảnh</label>
+                    <input id="new-image" type="text" name="image"
+                           placeholder="home.jpg" required>
+                </div>
+
+                <div class="mcfc-image-preview-area">
+                    <img id="productImagePreview"
+                         data-image-prefix="{{ url_for('static', filename='images/') }}"
+                         alt="Ảnh xem trước sản phẩm" hidden>
+                    <span id="productImagePreviewMessage">
+                        Nhập tên file để xem trước ảnh sản phẩm.
+                    </span>
+                </div>
+
+                <button type="submit" class="mcfc-primary-button">
+                    <span>＋</span> Thêm sản phẩm
+                </button>
+            </form>
+            <p class="mcfc-form-hint">
+                Lưu ý: Đặt ảnh sản phẩm trong thư mục <code>static/images/</code>
+                và nhập đúng tên file.
+            </p>
+        </section>
+
+        <!-- Product management -->
+        <section class="mcfc-admin-panel">
+            <div class="mcfc-panel-heading">
+                <div>
+                    <p class="mcfc-eyebrow">INVENTORY</p>
+                    <h2>Quản lý sản phẩm</h2>
+                </div>
+                <span class="mcfc-count">{{ total_products }} sản phẩm</span>
+            </div>
+
+            <div class="mcfc-product-search">
+                <span>⌕</span>
+                <input type="search" id="productSearch"
+                       placeholder="Tìm theo mã hoặc tên sản phẩm..." autocomplete="off">
+            </div>
+
+            <div class="mcfc-table-scroll">
+                <table class="mcfc-table">
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Sản phẩm</th>
+                            <th>Giá bán (VNĐ)</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in products %}
+                        <tr class="mcfc-product-row">
+                            <td class="mcfc-id">#{{ p['id'] }}</td>
+                            <td>
+                                <div class="mcfc-product-cell">
+                                    <img src="{{ url_for('static', filename='images/' + p['image']) }}"
+                                         alt="{{ p['name'] }}" class="mcfc-product-thumb">
+                                    <input form="edit-product-{{ p['id'] }}"
+                                           type="text" name="name" value="{{ p['name'] }}"
+                                           aria-label="Tên sản phẩm" required>
+                                </div>
+                                <form id="edit-product-{{ p['id'] }}"
+                                      action="{{ url_for('edit_product', id=p['id']) }}"
+                                      method="POST">
+                                    <input type="hidden" name="image" value="{{ p['image'] }}">
+                                </form>
+                            </td>
+                            <td>
+                                <input form="edit-product-{{ p['id'] }}"
+                                       class="mcfc-price-input" type="number" name="price"
+                                       value="{{ p['price'] }}" min="1"
+                                       aria-label="Giá sản phẩm" required>
+                            </td>
+                            <td>
+                                <div class="mcfc-actions">
+                                    <button type="submit" form="edit-product-{{ p['id'] }}"
+                                            class="mcfc-edit-button">Lưu</button>
+                                    <form action="{{ url_for('delete_product', id=p['id']) }}"
+                                          method="POST"
+                                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')">
+                                        <button type="submit" class="mcfc-delete-button">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="mcfc-empty">Chưa có sản phẩm nào.</td>
+                        </tr>
+                        {% endfor %}
+                        <tr id="productNoResult" style="display: none;">
+                            <td colspan="4" class="mcfc-empty">
+                                Không tìm thấy sản phẩm phù hợp.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mcfc-table-hint">
+                Bạn có thể chỉnh sửa trực tiếp tên và giá sản phẩm, sau đó nhấn Lưu.
+            </p>
+        </section>
+
+        <!-- Order management -->
+        <section class="mcfc-order-panel">
+            <div class="mcfc-order-heading">
+                <div>
+                    <p class="mcfc-order-eyebrow">ORDER MANAGEMENT</p>
+                    <h2>Quản lý đơn hàng</h2>
+                </div>
+                <span class="mcfc-order-count">{{ total_orders }} đơn hàng</span>
+            </div>
+
+            <div class="mcfc-order-search">
+                <span>⌕</span>
+                <input type="search" id="orderSearch"
+                       placeholder="Tìm theo mã đơn hoặc tên khách hàng..." autocomplete="off">
+            </div>
+
+            <div class="mcfc-order-table-wrapper">
+                <table class="mcfc-order-table">
+                    <thead>
+                        <tr>
+                            <th>MÃ ĐƠN</th>
+                            <th>KHÁCH HÀNG</th>
+                            <th>TỔNG GIÁ TRỊ</th>
+                            <th>CHI TIẾT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr class="mcfc-order-row">
+                            <td><span class="mcfc-order-id">#{{ order.id }}</span></td>
+                            <td>{{ order.customer }}</td>
+                            <td>
+                                <span class="mcfc-order-price">
+                                    {{ "{:,.0f}".format(order.total) }} VNĐ
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('order_detail', id=order.id) }}"
+                                   class="mcfc-order-detail-btn">Xem chi tiết →</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="mcfc-order-empty">Chưa có đơn hàng nào.</td>
+                        </tr>
+                        {% endfor %}
+                        <tr id="orderNoResult" style="display: none;">
+                            <td colspan="4" class="mcfc-order-empty">
+                                Không tìm thấy đơn hàng phù hợp.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mcfc-admin-footer">
+        <strong>CITY SPORT STORE</strong>
+        <span>THE KING OF MANCHESTER · © 2026</span>
+    </footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Loc san pham va don hang bang mot ham dung chung
+        function filterRows(inputId, rowSelector, emptyId, includeNameInput = false) {
+            const input = document.getElementById(inputId);
+            const rows = document.querySelectorAll(rowSelector);
+            const emptyMessage = document.getElementById(emptyId);
+            if (!input) return;
+
+            input.addEventListener("input", function () {
+                const keyword = this.value.trim().toLocaleLowerCase("vi");
+                let visible = 0;
+
+                rows.forEach(function (row) {
+                    let content = row.textContent;
+                    if (includeNameInput) {
+                        const nameInput = row.querySelector('input[name="name"]');
+                        if (nameInput) content += " " + nameInput.value;
+                    }
+                    const matched = content.toLocaleLowerCase("vi").includes(keyword);
+                    row.style.display = matched ? "" : "none";
+                    if (matched) visible++;
+                });
+
+                if (emptyMessage) {
+                    emptyMessage.style.display = rows.length && !visible ? "" : "none";
+                }
+            });
+        }
+
+        filterRows("productSearch", ".mcfc-product-row", "productNoResult", true);
+        filterRows("orderSearch", ".mcfc-order-row", "orderNoResult");
+
+        // Xem truoc anh san pham
+        const imageInput = document.getElementById("new-image");
+        const preview = document.getElementById("productImagePreview");
+        const message = document.getElementById("productImagePreviewMessage");
+
+        if (imageInput && preview && message) {
+            const prefix = preview.dataset.imagePrefix;
+
+            imageInput.addEventListener("input", function () {
+                const fileName = this.value.trim().split(/[\\/]/).pop();
+
+                if (!fileName) {
+                    preview.hidden = true;
+                    preview.removeAttribute("src");
+                    message.textContent = "Nhập tên file để xem trước ảnh sản phẩm.";
+                    return;
+                }
+
+                preview.hidden = false;
+                message.textContent = "Đang tải ảnh...";
+                preview.onload = function () {
+                    message.textContent = "Xem trước ảnh: " + fileName;
+                };
+                preview.onerror = function () {
+                    preview.hidden = true;
+                    message.textContent = "Không tìm thấy ảnh. Hãy kiểm tra static/images/.";
+                };
+                preview.src = prefix + encodeURIComponent(fileName);
+            });
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CITY Sport Store{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>CITY SPORT STORE</h1>
+        <p>THE KING OF MANCHESTER</p>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Trang chủ</a>
+
+            <a href="{{ url_for('home') }}#products">Sản phẩm</a>
+
+            <a href="{{ url_for('view_cart') }}">Giỏ hàng</a>
+
+            {% if session.get('admin') %}
+                <a href="{{ url_for('admin') }}">Quản trị</a>
+                <a href="{{ url_for('logout') }}">Đăng xuất</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Đăng nhập Admin</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>CITY SPORT STORE</h3>
+        <p>Cửa hàng đồ thể thao dành cho người hâm mộ Manchester City.</p>
+        <p>&copy; 2026 CITY Sport Store</p>
+    </footer>
+
+</body>
+</html>

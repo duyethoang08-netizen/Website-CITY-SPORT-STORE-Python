@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Đăng nhập Admin | CITY Sport Store{% endblock %}
+
+{% block content %}
+
+<section class="admin-login-page">
+
+    <div class="admin-login-card">
+
+        <div class="admin-login-icon">
+            <img
+        src="{{ url_for('static', filename='images/logo-city.png') }}"
+        alt="Manchester City Logo"
+        class="admin-login-logo"
+    >
+        </div>
+
+        <p class="admin-login-label">CITY SPORT STORE</p>
+
+        <h2>ADMIN PORTAL</h2>
+
+        <p class="admin-login-description">
+            Đăng nhập để quản lý cửa hàng của bạn.
+        </p>
+
+        {% if error %}
+            <div class="admin-login-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form action="{{ url_for('login') }}" method="POST">
+
+            <div class="admin-form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Nhập tên đăng nhập"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="admin-form-group">
+                <label for="password">Mật khẩu</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Nhập mật khẩu"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="admin-login-button">
+                ĐĂNG NHẬP
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('home') }}" class="admin-back-link">
+            ← Quay lại cửa hàng
+        </a>
+
+        <div class="admin-login-footer">
+            THE KING OF MANCHESTER
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

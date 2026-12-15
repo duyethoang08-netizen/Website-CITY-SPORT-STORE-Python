@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ product['name'] }} | CITY Sport Store
+{% endblock %}
+
+{% block content %}
+
+<section class="detail-page">
+
+    <div class="detail-breadcrumb">
+        <a href="{{ url_for('home') }}">Trang chủ</a>
+        <span>/</span>
+        <span>{{ product['name'] }}</span>
+    </div>
+
+    <div class="detail">
+
+        <!-- HÌNH ẢNH SẢN PHẨM -->
+        <div class="detail-image">
+            <img
+                src="{{ url_for('static', filename='images/' ~ product['image']) }}"
+                alt="{{ product['name'] }}"
+            >
+        </div>
+
+        <!-- THÔNG TIN SẢN PHẨM -->
+        <div class="detail-info">
+
+            <p class="detail-label">CITY OFFICIAL COLLECTION</p>
+
+            <h2>{{ product['name'] }}</h2>
+
+            <div class="detail-rating">
+                ★★★★★
+                <span>Sản phẩm dành cho người hâm mộ Manchester City</span>
+            </div>
+
+            <h3>
+                {{ "{:,.0f}".format(product['price']) }} VNĐ
+            </h3>
+
+            <div class="detail-divider"></div>
+
+            <p class="detail-description">
+                Sản phẩm thể thao dành cho người hâm mộ
+                Manchester City. Mang phong cách đặc trưng
+                của đội bóng thành Manchester và thể hiện
+                niềm đam mê với sắc xanh thành phố.
+            </p>
+
+            <div class="detail-benefits">
+                <p>✓ Thiết kế phong cách Manchester City</p>
+                <p>✓ Phù hợp với người hâm mộ bóng đá</p>
+                <p>✓ Lựa chọn dành cho bộ sưu tập cá nhân</p>
+            </div>
+
+            <!-- THÊM VÀO GIỎ HÀNG -->
+            <form
+                action="{{ url_for('add_cart', id=product['id']) }}"
+                method="POST"
+                class="detail-cart-form"
+            >
+                <button type="submit">
+                    THÊM VÀO GIỎ HÀNG
+                </button>
+            </form>
+
+            <a href="{{ url_for('view_cart') }}" class="detail-cart-link">
+                Xem giỏ hàng
+            </a>
+
+            <div class="detail-divider"></div>
+
+            <a href="{{ url_for('home') }}" class="detail-back">
+                ← Quay lại cửa hàng
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

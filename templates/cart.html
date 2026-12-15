@@ -1,0 +1,159 @@
+
+{% extends "base.html" %}
+
+{% block title %}Giỏ hàng | CITY Sport Store{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+
+    <div class="cart-heading">
+        <p class="cart-eyebrow">YOUR SHOPPING BAG</p>
+        <h2>GIỎ HÀNG CỦA BẠN</h2>
+        <p>Kiểm tra sản phẩm trước khi hoàn tất đơn hàng.</p>
+    </div>
+
+    {% if items %}
+
+    <div class="cart-layout">
+
+        <!-- DANH SÁCH SẢN PHẨM -->
+        <div class="cart-product-list">
+
+            {% for item in items %}
+
+            <article class="cart-product-card">
+
+                <div class="cart-product-image">
+                    <img
+                        src="{{ url_for('static', filename='images/' ~ item.product['image']) }}"
+                        alt="{{ item.product['name'] }}"
+                    >
+                </div>
+
+                <div class="cart-product-info">
+
+                    <h3>{{ item.product['name'] }}</h3>
+
+                    <p class="cart-unit-price">
+                        Đơn giá:
+                        {{ "{:,.0f}".format(item.product['price']) }} VNĐ
+                    </p>
+
+                    <p class="cart-subtotal">
+                        Thành tiền:
+                        <strong>{{ "{:,.0f}".format(item.subtotal) }} VNĐ</strong>
+                    </p>
+
+                    <div class="cart-actions">
+
+                        <form
+                            action="{{ url_for('update_cart', id=item.product['id']) }}"
+                            method="POST"
+                            class="cart-quantity-form"
+                        >
+                            <label for="quantity-{{ item.product['id'] }}">
+                                Số lượng
+                            </label>
+
+                            <input
+                                id="quantity-{{ item.product['id'] }}"
+                                type="number"
+                                name="quantity"
+                                value="{{ item.quantity }}"
+                                min="1"
+                                max="99"
+                                required
+                            >
+
+                            <button type="submit" class="cart-update-btn">
+                                Cập nhật
+                            </button>
+                        </form>
+
+                        <form
+                            action="{{ url_for('remove_cart', id=item.product['id']) }}"
+                            method="POST"
+                        >
+                            <button type="submit" class="cart-remove-btn">
+                                Xóa sản phẩm
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- TỔNG TIỀN VÀ THANH TOÁN -->
+        <aside class="cart-summary">
+
+            <h3>TÓM TẮT ĐƠN HÀNG</h3>
+
+            <div class="cart-summary-row">
+                <span>Số loại sản phẩm</span>
+                <strong>{{ items|length }}</strong>
+            </div>
+
+            <div class="cart-summary-total">
+                <span>Tổng tiền</span>
+                <strong>{{ "{:,.0f}".format(total) }} VNĐ</strong>
+            </div>
+
+            <div class="cart-checkout">
+
+                <h3>THÔNG TIN ĐẶT HÀNG</h3>
+
+                <form
+                    action="{{ url_for('checkout') }}"
+                    method="POST"
+                >
+                    <label for="customer-name">Họ và tên</label>
+
+                    <input
+                        id="customer-name"
+                        type="text"
+                        name="customer"
+                        placeholder="Nhập họ và tên"
+                        required
+                    >
+
+                    <button type="submit">
+                        XÁC NHẬN ĐẶT HÀNG
+                    </button>
+                </form>
+
+            </div>
+
+            <a href="{{ url_for('home') }}" class="cart-continue">
+                ← Tiếp tục mua sắm
+            </a>
+
+        </aside>
+
+    </div>
+
+    {% else %}
+
+    <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+
+        <h3>Giỏ hàng đang trống!</h3>
+
+        <p>Hãy chọn những sản phẩm Manchester City yêu thích.</p>
+
+        <a href="{{ url_for('home') }}" class="cart-empty-btn">
+            TIẾP TỤC MUA SẮM
+        </a>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

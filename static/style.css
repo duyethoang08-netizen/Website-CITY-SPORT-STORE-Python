@@ -1,0 +1,1745 @@
+/* ============================================================
+   CITY SPORT STORE - TỆP CSS CHÍNH
+   File: static/style.css
+   Dùng cho các template hiện tại; giữ nguyên cấu trúc HTML và các chức năng.
+   Ảnh nền: static/images/background-etihad.png
+   ============================================================ */
+/* 01. THIẾT LẬP CHUNG: xóa định dạng mặc định của trình duyệt, khai báo bảng màu và các quy tắc nền tảng dùng trên mọi trang. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --mcfc-sky: #5598CC;
+    --mcfc-sky-light: #D8EDFC;
+    --mcfc-navy: #00285E;
+    --mcfc-blue: var(--mcfc-sky);
+    --mcfc-blue-hover: #3E82B5;
+    --mcfc-white: #FFFFFF;
+    --mcfc-page: #F4F9FD;
+    --mcfc-text: #263746;
+    --mcfc-muted: #657789;
+    --mcfc-border: #D7E6F1;
+    --mcfc-red: #D62828;
+    --mcfc-green: #168A45;
+    --mcfc-shadow: 0 8px 24px rgba(0, 40, 94, 0.12);
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: var(--mcfc-text);
+    background-color: var(--mcfc-page);
+}
+body > main,
+body > .mcfc-admin-main {
+    flex: 1 0 auto;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+button {
+    border: 0;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color .2s ease, color .2s ease,
+                transform .2s ease, box-shadow .2s ease;
+}
+img {
+    max-width: 100%;
+}
+/* 02. ẢNH NỀN ETIHAD: dùng ảnh sân vận động làm nền phía sau toàn bộ trang khách hàng; lớp phủ tối nhẹ giữ màu ảnh tự nhiên và giúp chữ dễ đọc. Các thẻ sản phẩm vẫn có nền sáng. */
+/* 02.1. Ảnh nền dùng chung cho trang chủ, danh sách/chi tiết sản phẩm, giỏ hàng và các trang khách hàng. */
+body:not(.mcfc-admin) {
+    background-color: var(--mcfc-blue);
+    background-image:
+        linear-gradient(rgba(0, 24, 56, .26), rgba(0, 24, 56, .36)),
+        url("/static/images/background-etihad.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+/* 03. HEADER VÀ MENU KHÁCH HÀNG: định dạng tên cửa hàng, khẩu hiệu, menu điều hướng và hiệu ứng khi rê chuột. */
+body:not(.mcfc-admin) > header {
+    width: 100%;
+    padding: 22px 16px 20px;
+    color: var(--mcfc-navy);
+    text-align: center;
+    background: rgba(85, 152, 204, .96);
+    border-bottom: 1px solid rgba(0, 40, 94, .16);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .16);
+}
+body:not(.mcfc-admin) > header h1 {
+    color: var(--mcfc-navy);
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: 2px;
+}
+body:not(.mcfc-admin) > header p {
+    margin-top: 6px;
+    color: var(--mcfc-navy);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+body:not(.mcfc-admin) > header nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 18px;
+}
+body:not(.mcfc-admin) > header nav a {
+    display: inline-block;
+    padding: 5px 2px;
+    color: var(--mcfc-navy);
+    font-size: 14px;
+    font-weight: 700;
+    transition: color .2s ease;
+}
+body:not(.mcfc-admin) > header nav a:hover {
+    color: var(--mcfc-white);
+}
+/* 04. KHUNG NỘI DUNG VÀ TÌM KIẾM: giới hạn chiều rộng phần nội dung, căn giữa trang và tạo kiểu ô nhập cùng nút tìm kiếm. */
+body:not(.mcfc-admin) > main {
+    width: min(1200px, 92%);
+    margin: 36px auto;
+}
+/* 04.1. Thanh tìm kiếm: input tự co theo chiều rộng thiết bị; nút tìm kiếm có kích thước đủ lớn để thao tác. */
+.search {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 auto 32px;
+}
+.search input {
+    width: min(350px, 100%);
+    min-height: 46px;
+    padding: 11px 15px;
+    color: var(--mcfc-text);
+    background: var(--mcfc-white);
+    border: 1px solid var(--mcfc-border);
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+.search input:focus {
+    border-color: var(--mcfc-sky);
+    box-shadow: 0 0 0 3px rgba(85, 152, 204, .18);
+}
+.search button {
+    min-height: 46px;
+    padding: 11px 22px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+}
+.search button:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+}
+/* 05. TRANG CHỦ: định dạng hero/banner, tiêu đề bộ sưu tập, lưới sản phẩm và thông điệp cuối trang. Ảnh Etihad chỉ được khai báo tại body, không lặp lại trong banner. */
+/* 05.1. Hero/banner: chỉ định dạng nội dung; nền ảnh được kế thừa từ body để tránh lặp ảnh. */
+.home-banner {
+    width: calc(100% + 40px);
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -36px -20px 32px;
+    padding: 60px 20px;
+    color: var(--mcfc-white);
+    text-align: center;
+}
+.banner-content {
+    width: min(800px, 100%);
+    margin: 0 auto;
+}
+.banner-label,
+.section-label {
+    margin-bottom: 12px;
+    color: var(--mcfc-sky-light);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+.home-banner h2 {
+    margin-bottom: 15px;
+    color: var(--mcfc-white);
+    font-size: clamp(30px, 4.2vw, 48px);
+    line-height: 1.2;
+    letter-spacing: 3px;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, .75);
+}
+.banner-description {
+    margin-bottom: 26px;
+    color: var(--mcfc-white);
+    font-size: 17px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+}
+.banner-button {
+    display: inline-block;
+    padding: 13px 28px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 7px;
+    font-weight: 800;
+}
+.banner-button:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-white);
+    transform: translateY(-2px);
+}
+/* 05.2. Ẩn phần giới thiệu phụ vì nội dung này lặp lại thông điệp của hero và tiêu đề bộ sưu tập. Giữ nguyên HTML để có thể bật lại sau nếu cần. */
+.store-intro {
+    display: none;
+}
+.home-products {
+    scroll-margin-top: 25px;
+}
+.products-heading {
+    margin-bottom: 24px;
+    text-align: center;
+}
+.products-heading .section-label {
+    color: var(--mcfc-sky-light);
+}
+.products-heading h2 {
+    color: var(--mcfc-white);
+    font-size: clamp(25px, 3vw, 32px);
+    line-height: 1.3;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .75);
+}
+/* 07. DANH SÁCH SẢN PHẨM: chia sản phẩm thành lưới, căn chỉnh ảnh, tên, giá và hai nút xem chi tiết/thêm vào giỏ. */
+/* 07.1. Lưới sản phẩm: ba cột trên máy tính, giảm còn hai hoặc một cột theo kích thước màn hình. */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 26px;
+}
+/* 07.2. Thẻ sản phẩm: nền trắng, bo góc, ảnh sản phẩm vừa khung và hiệu ứng nâng nhẹ khi rê chuột. */
+.product {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+    color: var(--mcfc-text);
+    text-align: center;
+    background: var(--mcfc-white);
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 16px;
+    box-shadow: var(--mcfc-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 24, 56, .18);
+}
+.product img {
+    width: 100%;
+    height: 260px;
+    margin-bottom: 15px;
+    padding: 12px;
+    object-fit: contain;
+    background: #F7FAFD;
+    border-radius: 11px;
+}
+.product h3 {
+    min-height: 48px;
+    margin: 8px 0;
+    color: var(--mcfc-navy);
+    font-size: 19px;
+    line-height: 1.4;
+}
+.product p {
+    margin: 10px 0 18px;
+    color: var(--mcfc-red);
+    font-size: 20px;
+    font-weight: 800;
+}
+.product > a {
+    display: block;
+    margin-top: auto;
+}
+/* Hai nút trong mỗi thẻ sản phẩm dùng chung kích thước và màu sắc để giao diện nhất quán. */
+.product > a button,
+.product form button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 9px;
+    padding: 11px 14px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+    font-size: 14px;
+}
+.product > a button:hover,
+.product form button:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+}
+.empty-products {
+    grid-column: 1 / -1;
+    padding: 30px;
+    color: var(--mcfc-muted);
+    text-align: center;
+    background: var(--mcfc-white);
+    border-radius: 10px;
+}
+/* 06. THÔNG ĐIỆP CỬA HÀNG: tạo một khối gọn, tách biệt với danh sách sản phẩm; không dùng nền xanh sáng phủ ngang toàn trang. */
+.store-message {
+    width: 100%;
+    margin: 40px 0 0;
+    padding: 34px 24px;
+    color: var(--mcfc-white);
+    text-align: center;
+    background: rgba(0, 24, 56, .86);
+    border: 1px solid rgba(216, 237, 252, .28);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 24, 56, .18);
+}
+.store-message h2 {
+    margin-bottom: 10px;
+    color: var(--mcfc-sky-light);
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+.store-message p {
+    color: #F0F7FF;
+}
+/* 08. CHI TIẾT SẢN PHẨM: bố trí ảnh và thông tin sản phẩm thành hai cột trên máy tính, chuyển thành một cột trên màn hình nhỏ. */
+.detail-page {
+    padding: 18px 0 42px;
+}
+.detail-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 22px;
+    color: #EAF4FF;
+    font-size: 14px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .65);
+}
+.detail-breadcrumb a,
+.detail-cart-link,
+.detail-back {
+    color: var(--mcfc-blue);
+    font-weight: 700;
+}
+/* 08.1. Khu vực chi tiết: ảnh ở một bên, tên/giá/mô tả và nút thêm giỏ ở bên còn lại. */
+.detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 38px;
+    padding: 34px;
+    background: var(--mcfc-white);
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 18px;
+    box-shadow: var(--mcfc-shadow);
+}
+.detail-image {
+    display: flex;
+    min-height: 390px;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #F6F9FC;
+    border-radius: 14px;
+}
+.detail-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+.detail-info {
+    min-width: 0;
+    padding: 8px;
+}
+.detail-label {
+    color: #3E82B5;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+.detail-info h2 {
+    margin: 13px 0;
+    color: var(--mcfc-navy);
+    font-size: 32px;
+    line-height: 1.25;
+}
+.detail-rating {
+    margin-bottom: 18px;
+    color: #E5A400;
+    font-size: 17px;
+}
+.detail-rating span {
+    margin-left: 7px;
+    color: var(--mcfc-muted);
+    font-size: 13px;
+}
+.detail-info h3 {
+    margin: 18px 0;
+    color: var(--mcfc-red);
+    font-size: 28px;
+}
+.detail-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: #E5EAF0;
+}
+.detail-description {
+    color: #526174;
+    font-size: 15px;
+    line-height: 1.8;
+}
+.detail-benefits {
+    margin: 18px 0;
+    color: #34445A;
+    line-height: 1.9;
+}
+.detail-cart-form button {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 18px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+    font-size: 15px;
+}
+.detail-cart-form button:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+    transform: translateY(-2px);
+}
+.detail-cart-link {
+    display: inline-block;
+    margin-top: 14px;
+}
+.detail-back {
+    display: inline-block;
+}
+.detail-cart-link:hover,
+.detail-back:hover,
+.detail-breadcrumb a:hover {
+    color: #3E82B5;
+}
+/* 09. GIỎ HÀNG: trình bày danh sách sản phẩm, ảnh, đơn giá, số lượng, thành tiền, tổng tiền và khu vực nhập thông tin đặt hàng. */
+.cart-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 0 48px;
+}
+.cart-heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+.cart-eyebrow {
+    color: var(--mcfc-sky-light);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+.cart-heading h2 {
+    margin: 10px 0;
+    color: var(--mcfc-white);
+    font-size: 30px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .75);
+}
+.cart-heading > p:last-child {
+    color: #F0F7FF;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .7);
+}
+/* 09.1. Bố cục giỏ hàng: danh sách sản phẩm một bên, phần tổng tiền và biểu mẫu đặt hàng bên còn lại. */
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, .8fr);
+    align-items: start;
+    gap: 24px;
+}
+.cart-product-list {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 18px;
+}
+.cart-product-card {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 22px;
+    min-width: 0;
+    padding: 20px;
+    background: var(--mcfc-white);
+    border: 1px solid var(--mcfc-border);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 24, 56, .07);
+}
+.cart-product-image {
+    display: flex;
+    height: 165px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #F6F9FC;
+    border-radius: 10px;
+}
+.cart-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.cart-product-info {
+    min-width: 0;
+}
+.cart-product-info h3 {
+    margin: 5px 0 12px;
+    color: var(--mcfc-navy);
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+.cart-unit-price,
+.cart-subtotal {
+    margin: 8px 0;
+    color: #526174;
+}
+.cart-subtotal strong {
+    color: var(--mcfc-red);
+}
+.cart-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+.cart-quantity-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.cart-quantity-form label {
+    color: var(--mcfc-navy);
+    font-weight: 700;
+}
+.cart-quantity-form input {
+    width: 70px;
+    padding: 9px;
+    color: var(--mcfc-text);
+    background: var(--mcfc-white);
+    border: 1px solid #D5DCE5;
+    border-radius: 7px;
+}
+.cart-update-btn,
+.cart-remove-btn {
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+.cart-update-btn {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+}
+.cart-update-btn:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+}
+.cart-remove-btn {
+    color: var(--mcfc-white);
+    background: var(--mcfc-red);
+}
+.cart-remove-btn:hover {
+    background: #B91F1F;
+}
+.cart-summary {
+    min-width: 0;
+    padding: 24px;
+    background: var(--mcfc-white);
+    border: 1px solid var(--mcfc-border);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 24, 56, .07);
+}
+.cart-summary > h3,
+.cart-checkout h3 {
+    color: var(--mcfc-navy);
+}
+.cart-summary > h3 {
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+.cart-summary-row,
+.cart-summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #E5EAF0;
+}
+.cart-summary-total {
+    flex-direction: column;
+    gap: 7px;
+    border-bottom: 0;
+}
+.cart-summary-total strong {
+    color: var(--mcfc-red);
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+.cart-checkout {
+    margin-top: 14px;
+    padding-top: 18px;
+    border-top: 1px solid #E5EAF0;
+}
+.cart-checkout h3 {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+.cart-checkout label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--mcfc-text);
+    font-weight: 700;
+}
+.cart-checkout input {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 12px;
+    color: var(--mcfc-text);
+    background: var(--mcfc-white);
+    border: 1px solid #D5DCE5;
+    border-radius: 7px;
+}
+.cart-checkout input:focus {
+    border-color: var(--mcfc-sky);
+    outline: 2px solid rgba(85, 152, 204, .16);
+}
+.cart-checkout button {
+    width: 100%;
+    padding: 13px 15px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+}
+.cart-checkout button:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+}
+.cart-continue {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--mcfc-blue);
+    font-weight: 700;
+}
+.cart-empty {
+    padding: 48px 20px;
+    color: var(--mcfc-text);
+    text-align: center;
+    background: var(--mcfc-white);
+    border-radius: 14px;
+    box-shadow: var(--mcfc-shadow);
+}
+.cart-empty-icon {
+    margin-bottom: 12px;
+    font-size: 42px;
+}
+.cart-empty h3 {
+    margin-bottom: 8px;
+    color: var(--mcfc-navy);
+    font-size: 23px;
+}
+.cart-empty p {
+    margin-bottom: 20px;
+    color: var(--mcfc-muted);
+}
+.cart-empty-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+    font-weight: 800;
+}
+.cart-empty-btn:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+}
+/* 10. ĐĂNG NHẬP QUẢN TRỊ: căn giữa biểu mẫu Admin, định dạng trường tên đăng nhập/mật khẩu, nút gửi và thông báo lỗi. */
+.admin-login-page {
+    display: flex;
+    min-height: 520px;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
+/* 10.1. Thẻ đăng nhập: giữ nền trắng, chữ tối và trường nhập liệu rõ ràng. */
+.admin-login-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 38px;
+    color: var(--mcfc-text);
+    text-align: center;
+    background: var(--mcfc-white);
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 18px;
+    box-shadow: var(--mcfc-shadow);
+}
+/* LOGO MANCHESTER CITY - TRANG ĐĂNG NHẬP */
+.admin-login-icon {
+    display: flex;
+    width: 90px;
+    height: 90px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    padding: 5px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #D7E6F1;
+    border-radius: 50%;
+    box-shadow: 0 7px 18px rgba(0, 40, 94, .18);
+}
+
+/* Ảnh logo */
+.admin-login-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.admin-login-label {
+    color: #3E82B5;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+.admin-login-card h2 {
+    margin: 10px 0;
+    color: var(--mcfc-navy);
+    font-size: 27px;
+}
+.admin-login-description {
+    margin-bottom: 24px;
+    color: var(--mcfc-muted);
+}
+.admin-login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+}
+.admin-form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--mcfc-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+.admin-form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    color: var(--mcfc-text);
+    background: #FAFCFE;
+    border: 1px solid var(--mcfc-border);
+    border-radius: 8px;
+    outline: none;
+}
+.admin-form-group input:focus {
+    border-color: var(--mcfc-sky);
+    box-shadow: 0 0 0 3px rgba(85, 152, 204, .17);
+}
+.admin-login-button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 13px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+    font-weight: 800;
+}
+.admin-login-button:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+}
+.admin-login-error {
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    color: #A61B1B;
+    background: #FFF0F0;
+    border: 1px solid #F4CCCC;
+    border-radius: 7px;
+    font-size: 14px;
+}
+.admin-back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--mcfc-blue);
+    font-size: 14px;
+    font-weight: 700;
+}
+.admin-login-footer {
+    margin-top: 26px;
+    padding-top: 16px;
+    color: #8CA0B5;
+    border-top: 1px solid #E9EEF4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+/* 11. XÁC NHẬN ĐẶT HÀNG: hiển thị trạng thái thành công, thông tin mã đơn, tổng tiền và nút tiếp tục mua sắm. */
+.success-page {
+    display: flex;
+    width: 100%;
+    max-width: 850px;
+    min-height: 460px;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto 35px;
+    padding: 0 15px;
+}
+/* 11.1. Hộp xác nhận: làm nổi bật trạng thái thành công, mã đơn hàng và số tiền. */
+.success-box {
+    width: 100%;
+    max-width: 600px;
+    padding: 38px;
+    color: var(--mcfc-text);
+    text-align: center;
+    background: var(--mcfc-white);
+    border-radius: 16px;
+    box-shadow: var(--mcfc-shadow);
+}
+.success-icon {
+    display: flex;
+    width: 74px;
+    height: 74px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    color: var(--mcfc-green);
+    background: #E6F7ED;
+    border-radius: 50%;
+    font-size: 40px;
+    font-weight: 800;
+}
+.success-label {
+    margin-bottom: 9px;
+    color: #3E82B5;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+.success-box h2 {
+    margin-bottom: 13px;
+    color: var(--mcfc-green);
+    font-size: 24px;
+}
+.success-box > p {
+    margin-bottom: 11px;
+    color: #667B91;
+}
+.success-box .order-info {
+    margin: 18px 0;
+    padding: 18px;
+    text-align: left;
+    background: var(--mcfc-page);
+    border-radius: 9px;
+}
+.success-box .order-info p {
+    margin: 6px 0;
+}
+.success-box .order-info strong {
+    color: var(--mcfc-blue);
+}
+.success-box button {
+    margin-top: 12px;
+    padding: 13px 24px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+}
+.success-box button:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+}
+/* 12. CHI TIẾT ĐƠN HÀNG: định dạng thông tin khách hàng, bảng sản phẩm trong đơn, giá và tổng giá trị đơn hàng. */
+.order-detail-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 20px;
+}
+.page-heading {
+    margin-bottom: 24px;
+}
+.page-heading h1 {
+    color: var(--mcfc-white);
+    font-size: 28px;
+    text-shadow: 0 2px 7px rgba(0, 0, 0, .75);
+}
+.page-heading p {
+    color: #EAF4FF;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .65);
+}
+.order-detail-container > .order-info,
+.order-products {
+    margin-bottom: 22px;
+    padding: 24px;
+    background: var(--mcfc-white);
+    border: 1px solid var(--mcfc-border);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 24, 56, .06);
+}
+.order-info h2,
+.order-products h2 {
+    margin-bottom: 16px;
+    color: var(--mcfc-blue);
+    font-size: 20px;
+}
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid #E9EEF3;
+}
+.info-row:last-child {
+    border-bottom: 0;
+}
+.total-price,
+.price {
+    color: var(--mcfc-red);
+    font-weight: 800;
+}
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+/* 12.1. Bảng đơn hàng: cho phép cuộn ngang khi màn hình nhỏ thay vì làm vỡ cột. */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.order-table th {
+    padding: 13px 14px;
+    color: var(--mcfc-navy);
+    text-align: left;
+    background: var(--mcfc-sky);
+    white-space: nowrap;
+}
+.order-table td {
+    padding: 13px 14px;
+    color: var(--mcfc-text);
+    border-bottom: 1px solid #E9EEF3;
+}
+.order-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+.order-total {
+    margin-bottom: 22px;
+    padding: 22px;
+    text-align: right;
+    background: #F2F6FC;
+    border-radius: 12px;
+}
+.order-total h2 {
+    color: var(--mcfc-red);
+    font-size: 25px;
+}
+.back-button {
+    display: inline-block;
+    padding: 12px 22px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+    font-weight: 700;
+}
+.back-button:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+}
+.empty-message {
+    padding: 28px !important;
+    color: var(--mcfc-muted);
+    text-align: center;
+}
+/* 13. FOOTER KHÁCH HÀNG: định dạng phần chân trang, tên cửa hàng và dòng giới thiệu ở cuối các trang. */
+/* 12. FOOTER KHÁCH HÀNG: dùng nền navy riêng để phân biệt footer với khối thông điệp phía trên. */
+body:not(.mcfc-admin) > footer {
+    margin-top: auto;
+    padding: 26px 15px;
+    color: var(--mcfc-white);
+    text-align: center;
+    background: rgba(0, 24, 56, .96);
+    border-top: 3px solid var(--mcfc-sky);
+}
+body:not(.mcfc-admin) > footer h3 {
+    margin-bottom: 5px;
+    color: var(--mcfc-white);
+    letter-spacing: 1px;
+}
+body:not(.mcfc-admin) > footer p {
+    margin: 4px 0;
+    color: #D9E9F8;
+    font-size: 13px;
+}
+/* 14. TRANG QUẢN TRỊ: định dạng thanh điều hướng Admin, phần chào mừng, thẻ thống kê, biểu mẫu sản phẩm, bảng sản phẩm và bảng đơn hàng. */
+.mcfc-admin {
+    min-height: 100vh;
+    color: var(--mcfc-text);
+    background-color: var(--mcfc-blue);
+    background-image:
+        linear-gradient(rgba(0, 24, 56, .30), rgba(0, 24, 56, .42)),
+        url("/static/images/background-etihad.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+/* 14.1. Header Admin: tên khu vực quản trị, nhận diện thương hiệu và liên kết đăng xuất. */
+.mcfc-admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 5%;
+    color: var(--mcfc-navy);
+    background: rgba(85, 152, 204, .96);
+    border-bottom: 1px solid rgba(0, 40, 94, .16);
+}
+.mcfc-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--mcfc-navy);
+}
+/* Vòng tròn chứa logo Manchester City */
+.mcfc-brand-mark {
+    display: flex;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #D7E6F1;
+    border-radius: 50%;
+}
+
+/* Hình ảnh logo */
+.mcfc-brand-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+.mcfc-admin-brand strong,
+.mcfc-admin-brand small {
+    margin-top: 3px;
+    color: var(--mcfc-navy);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+.mcfc-admin-brand strong {
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+.mcfc-admin-brand small {
+    margin-top: 3px;
+    color: #9FC9EB;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+.mcfc-admin-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.mcfc-admin-nav a {
+    color: var(--mcfc-navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+.mcfc-admin-nav a:hover {
+    color: var(--mcfc-white);
+}
+.mcfc-admin-nav .mcfc-logout {
+    padding: 9px 15px;
+    color: var(--mcfc-navy);
+    background: rgba(255, 255, 255, .38);
+    border-radius: 7px;
+}
+.mcfc-admin-nav .mcfc-logout:hover {
+    color: var(--mcfc-navy);
+    background: rgba(255, 255, 255, .58);
+}
+.mcfc-admin-main {
+    width: min(1320px, 92%);
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 38px 0 45px;
+}
+.mcfc-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+.mcfc-eyebrow {
+    margin-bottom: 7px;
+    color: #A9D9FF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+.mcfc-welcome h1 {
+    color: var(--mcfc-white);
+    font-size: 32px;
+    line-height: 1.2;
+}
+.mcfc-welcome > div > p:last-child {
+    margin-top: 7px;
+    color: #E4EEF8;
+}
+.mcfc-admin-badge {
+    padding: 9px 16px;
+    color: var(--mcfc-navy);
+    background: rgba(216, 237, 252, .82);
+    border: 1px solid rgba(0, 40, 94, .20);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+/* 14.2. Thẻ thống kê: số sản phẩm, số đơn hàng và tổng giá trị các đơn đã ghi nhận. */
+.mcfc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+.mcfc-stat-card {
+    min-width: 0;
+    padding: 22px;
+    color: var(--mcfc-text);
+    background: var(--mcfc-white);
+    border: 1px solid #E7EDF4;
+    border-top: 4px solid var(--mcfc-sky);
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(0, 24, 56, .08);
+}
+.mcfc-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.mcfc-stat-icon {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    color: var(--mcfc-navy);
+    background: #EAF5FF;
+    border-radius: 10px;
+    font-size: 21px;
+    font-weight: 800;
+}
+.mcfc-stat-caption {
+    color: #667B91;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.mcfc-stat-card h2 {
+    margin: 14px 0 4px;
+    color: var(--mcfc-navy);
+    font-size: 28px;
+    overflow-wrap: anywhere;
+}
+.mcfc-stat-card h2 small {
+    font-size: 12px;
+}
+.mcfc-stat-card > p {
+    color: var(--mcfc-muted);
+    font-size: 12px;
+}
+/* Thẻ tổng giá trị đơn hàng */
+.mcfc-stat-revenue {
+    color: var(--mcfc-text);
+    background: var(--mcfc-white);
+    border-top-color: var(--mcfc-sky);
+}
+
+/* Biểu tượng */
+.mcfc-stat-revenue .mcfc-stat-icon {
+    color: var(--mcfc-navy);
+    background: #EAF5FF;
+}
+
+/* Tiêu đề, số liệu và mô tả */
+.mcfc-stat-revenue .mcfc-stat-caption,
+.mcfc-stat-revenue h2,
+.mcfc-stat-revenue > p,
+.mcfc-stat-revenue h2 small {
+    color: inherit;
+}
+/* 14.3. Các panel Admin: biểu mẫu thêm sản phẩm, bảng chỉnh sửa sản phẩm và bảng đơn hàng. */
+.mcfc-admin-panel,
+.mcfc-order-panel {
+    margin-bottom: 24px;
+    padding: 26px;
+    background: var(--mcfc-white);
+    border: 1px solid #E2EAF3;
+    border-radius: 15px;
+    box-shadow: 0 6px 22px rgba(0, 24, 56, .08);
+}
+.mcfc-panel-heading,
+.mcfc-order-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.mcfc-panel-heading .mcfc-eyebrow {
+    margin-bottom: 5px;
+    color: var(--mcfc-blue-hover);
+}
+.mcfc-panel-heading h2,
+.mcfc-order-heading h2 {
+    margin: 0;
+    color: var(--mcfc-navy);
+    font-size: 22px;
+}
+.mcfc-panel-number {
+    color: #D5E9F8;
+    font-size: 28px;
+    font-weight: 900;
+}
+.mcfc-count,
+.mcfc-order-count {
+    padding: 8px 13px;
+    color: var(--mcfc-navy);
+    background: #D8EDFC;
+    border: 1px solid #B8D9F0;
+    border-radius: 22px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.mcfc-add-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 16px;
+}
+.mcfc-field {
+    min-width: 0;
+}
+.mcfc-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #33445A;
+    font-size: 13px;
+    font-weight: 700;
+}
+.mcfc-field input {
+    width: 100%;
+    padding: 12px 13px;
+    color: var(--mcfc-text);
+    background: #FFFFFF;
+    border: 1px solid #DCE4ED;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+.mcfc-field input:focus {
+    border-color: var(--mcfc-sky);
+    box-shadow: 0 0 0 3px rgba(85, 152, 204, .15);
+}
+.mcfc-primary-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 12px 20px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+    font-weight: 800;
+}
+.mcfc-primary-button:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+    transform: translateY(-1px);
+}
+.mcfc-primary-button span {
+    margin-right: 5px;
+    font-size: 18px;
+}
+.mcfc-form-hint,
+.mcfc-table-hint {
+    margin-top: 13px;
+    color: #8793A2;
+    font-size: 12px;
+}
+.mcfc-form-hint code {
+    padding: 3px 6px;
+    background: #F0F4F8;
+    border-radius: 4px;
+}
+/* 14.4. Vùng cuộn bảng: giữ bảng không tràn khỏi khung trên thiết bị hẹp. */
+.mcfc-table-scroll,
+.mcfc-order-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+.mcfc-table,
+.mcfc-order-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.mcfc-table {
+    min-width: 650px;
+}
+.mcfc-table thead,
+.mcfc-order-table thead {
+    background: #D8EDFC;
+}
+.mcfc-table th,
+.mcfc-order-table th {
+    padding: 14px 13px;
+    color: #52657B;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+.mcfc-table td,
+.mcfc-order-table td {
+    padding: 14px 13px;
+    color: #394B60;
+    border-bottom: 1px solid #EDF1F5;
+    font-size: 13px;
+    vertical-align: middle;
+}
+.mcfc-table tbody tr:hover,
+.mcfc-product-row:hover,
+.mcfc-order-row:hover {
+    background: #F8FBFE;
+}
+.mcfc-product-row {
+    transition: background-color .2s ease;
+}
+.mcfc-table tbody tr:last-child td,
+.mcfc-order-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+.mcfc-id,
+.mcfc-order-id {
+    color: #7B8DA1 !important;
+    font-weight: 800;
+}
+.mcfc-product-cell {
+    display: flex;
+    min-width: 240px;
+    align-items: center;
+    gap: 11px;
+}
+.mcfc-product-thumb {
+    width: 50px;
+    height: 50px;
+    flex: 0 0 auto;
+    padding: 4px;
+    object-fit: contain;
+    background: #F2F6FA;
+    border-radius: 8px;
+}
+.mcfc-product-cell input,
+.mcfc-price-input {
+    width: 100%;
+    min-width: 95px;
+    padding: 9px;
+    color: var(--mcfc-text);
+    background: #FFFFFF;
+    border: 1px solid #DCE4ED;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+}
+.mcfc-product-cell input:focus,
+.mcfc-price-input:focus {
+    border-color: var(--mcfc-sky);
+    box-shadow: 0 0 0 2px rgba(85, 152, 204, .12);
+}
+.mcfc-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.mcfc-edit-button,
+.mcfc-delete-button {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+}
+.mcfc-edit-button {
+    color: var(--mcfc-navy);
+    background: #D8EDFC;
+}
+.mcfc-edit-button:hover {
+    color: var(--mcfc-navy);
+    background: #B8D9F0;
+}
+.mcfc-delete-button {
+    color: #D12E37;
+    background: #FFF0F0;
+}
+.mcfc-delete-button:hover {
+    background: #FFDADA;
+}
+.mcfc-empty,
+.mcfc-order-empty {
+    padding: 28px !important;
+    color: #8995A5 !important;
+    text-align: center;
+}
+.mcfc-order-eyebrow {
+    margin-bottom: 7px;
+    color: var(--mcfc-blue-hover);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.3px;
+}
+.mcfc-order-heading h2 {
+    font-size: 23px;
+}
+.mcfc-order-count {
+    padding: 11px 17px;
+}
+.mcfc-product-search,
+.mcfc-order-search {
+    display: flex;
+    width: min(500px, 100%);
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 22px;
+    padding: 0 15px;
+    background: #F7F9FC;
+    border: 1px solid #DCE6F1;
+    border-radius: 10px;
+}
+.mcfc-product-search span,
+.mcfc-order-search span {
+    color: var(--mcfc-sky);
+    font-size: 23px;
+}
+.mcfc-product-search input,
+.mcfc-order-search input {
+    width: 100%;
+    height: 48px;
+    color: var(--mcfc-text);
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-size: 14px;
+}
+.mcfc-order-table {
+    min-width: 630px;
+}
+.mcfc-order-table th {
+    padding: 15px 14px;
+    font-size: 12px;
+}
+.mcfc-order-table td {
+    padding: 16px 14px;
+    font-size: 14px;
+}
+.mcfc-order-row {
+    transition: background .2s ease;
+}
+.mcfc-order-price {
+    color: var(--mcfc-red) !important;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.mcfc-order-detail-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    color: var(--mcfc-navy);
+    background: var(--mcfc-sky);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.mcfc-order-detail-btn:hover {
+    color: var(--mcfc-navy);
+    background: var(--mcfc-blue-hover);
+    transform: translateY(-1px);
+}
+.mcfc-image-preview-area {
+    display: flex;
+    min-height: 55px;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+    color: #71839A;
+    font-size: 13px;
+}
+.mcfc-image-preview-area img {
+    width: 100px;
+    height: 100px;
+    padding: 7px;
+    object-fit: contain;
+    background: #F5F8FC;
+    border: 1px solid #DCE6F1;
+    border-radius: 10px;
+}
+.mcfc-image-preview-area img[hidden] {
+    display: none;
+}
+.mcfc-admin-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 5%;
+    color: var(--mcfc-navy);
+    background: rgba(85, 152, 204, .96);
+}
+.mcfc-admin-footer strong {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+.mcfc-admin-footer span {
+    color: var(--mcfc-navy);
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+/* 15. GIAO DIỆN RESPONSIVE: điều chỉnh bố cục, kích thước chữ, số cột và khoảng cách trên tablet/điện thoại theo từng breakpoint. */
+/* 15.1. Tablet: giảm số cột sản phẩm/thống kê và điều chỉnh form thành hai cột. */
+@media (max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mcfc-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mcfc-stat-revenue {
+        grid-column: 1 / -1;
+    }
+    .mcfc-add-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* 15.2. Màn hình vừa/điện thoại lớn: chuyển chi tiết sản phẩm và giỏ hàng thành một cột. */
+@media (max-width: 768px) {
+    body:not(.mcfc-admin),
+    .mcfc-admin {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+    .home-banner {
+        min-height: 310px;
+        padding: 42px 16px;
+    }
+    .detail {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 22px;
+    }
+    .detail-image {
+        min-height: 300px;
+    }
+    .detail-image img {
+        height: 300px;
+    }
+    .detail-info h2 {
+        font-size: 27px;
+    }
+    .detail-info h3 {
+        font-size: 25px;
+    }
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 650px) {
+    .order-detail-container {
+        padding: 12px 0;
+    }
+    .info-row {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+    .order-table {
+        min-width: 620px;
+    }
+}
+/* 15.3. Điện thoại nhỏ: thu gọn menu, thẻ sản phẩm, biểu mẫu và bảng quản trị. */
+@media (max-width: 600px) {
+    body:not(.mcfc-admin) > header {
+        padding: 18px 12px;
+    }
+    body:not(.mcfc-admin) > header h1 {
+        font-size: 23px;
+    }
+    body:not(.mcfc-admin) > header nav {
+        gap: 8px 15px;
+    }
+    body:not(.mcfc-admin) > header nav a {
+        font-size: 13px;
+    }
+    body:not(.mcfc-admin) > main {
+        width: 92%;
+        margin-top: 24px;
+    }
+    .home-banner {
+        min-height: 275px;
+        margin-top: -24px;
+        padding: 36px 14px;
+    }
+    .home-banner h2 {
+        font-size: 30px;
+        letter-spacing: 1.5px;
+    }
+    .banner-description {
+        font-size: 15px;
+    }
+    .products-heading h2 {
+        font-size: 22px;
+    }
+    .products {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .product img {
+        height: 250px;
+    }
+    .store-message {
+        width: 100%;
+        margin: 30px 0 0;
+        padding: 26px 14px;
+    }
+    .store-message h2 {
+        font-size: 20px;
+    }
+    .cart-page {
+        padding-top: 18px;
+    }
+    .cart-heading h2 {
+        font-size: 25px;
+    }
+    .cart-product-card {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 16px;
+    }
+    .cart-product-image {
+        height: 190px;
+    }
+    .cart-actions,
+    .cart-quantity-form {
+        align-items: stretch;
+    }
+    .cart-summary {
+        padding: 19px;
+    }
+    .success-box,
+    .admin-login-card {
+        padding: 26px 18px;
+    }
+    .success-box h2,
+    .admin-login-card h2 {
+        font-size: 22px;
+    }
+    .order-detail-container > .order-info,
+    .order-products {
+        padding: 17px;
+    }
+    .mcfc-admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 4%;
+    }
+    .mcfc-admin-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .mcfc-admin-main {
+        width: 92%;
+        padding: 26px 0 32px;
+    }
+    .mcfc-welcome {
+        align-items: flex-start;
+    }
+    .mcfc-welcome h1 {
+        font-size: 25px;
+    }
+    .mcfc-admin-badge {
+        padding: 7px 11px;
+        font-size: 10px;
+    }
+    .mcfc-stats,
+    .mcfc-add-form {
+        grid-template-columns: 1fr;
+    }
+    .mcfc-stat-revenue {
+        grid-column: auto;
+    }
+    .mcfc-admin-panel,
+    .mcfc-order-panel {
+        padding: 18px 14px;
+    }
+    .mcfc-primary-button {
+        width: 100%;
+        grid-column: auto;
+    }
+    .mcfc-panel-heading h2,
+    .mcfc-order-heading h2 {
+        font-size: 19px;
+    }
+    .mcfc-order-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .mcfc-image-preview-area {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .mcfc-admin-footer {
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
+}

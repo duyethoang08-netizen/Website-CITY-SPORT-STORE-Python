@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Trang chủ | CITY Sport Store{% endblock %}
+
+{% block content %}
+
+<!-- BANNER -->
+<section class="home-banner">
+    <div class="banner-content">
+        <p class="banner-label">CHÀO MỪNG ĐẾN CITY SPORT STORE</p>
+        <h2>BLUE IS THE KING</h2>
+        <p class="banner-description">
+            Khám phá bộ sưu tập đồ thể thao dành cho người hâm mộ Manchester City.
+        </p>
+        <a href="#products" class="banner-button">
+            KHÁM PHÁ NGAY
+        </a>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="store-intro">
+    <p class="section-label">OUR COLLECTION</p>
+    <h2>PHONG CÁCH CỦA NHỮNG NHÀ VÔ ĐỊCH</h2>
+    <p>
+        Tìm kiếm những sản phẩm thể thao yêu thích và thể hiện niềm đam mê
+        bóng đá của bạn.
+    </p>
+</section>
+
+<!-- PRODUCTS -->
+<section class="home-products" id="products">
+
+    <div class="products-heading">
+        <div>
+            <p class="section-label">CITY COLLECTION</p>
+            <h2>SẢN PHẨM CỦA CHÚNG TÔI</h2>
+        </div>
+    </div>
+
+    <!-- SEARCH -->
+    <form action="{{ url_for('home') }}" method="GET" class="search">
+        <input
+            type="text"
+            name="q"
+            placeholder="Tìm kiếm sản phẩm..."
+            value="{{ keyword }}"
+        >
+        <button type="submit">Tìm kiếm</button>
+    </form>
+
+    <!-- PRODUCT LIST -->
+    <div class="products">
+
+        {% for p in products %}
+
+        <div class="product">
+
+            <img
+                src="{{ url_for('static', filename='images/' ~ p['image']) }}"
+                alt="{{ p['name'] }}"
+            >
+
+            <h3>{{ p['name'] }}</h3>
+
+            <p>
+                {{ "{:,.0f}".format(p['price']) }} VNĐ
+            </p>
+
+            <a href="{{ url_for('detail', id=p['id']) }}">
+                <button type="button">Xem chi tiết</button>
+            </a>
+
+            <form
+                action="{{ url_for('add_cart', id=p['id']) }}"
+                method="POST"
+            >
+                <button type="submit">Thêm vào giỏ</button>
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty-products">
+            Không tìm thấy sản phẩm phù hợp.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- STORE MESSAGE -->
+<section class="store-message">
+    <h2>LIVE THE GAME. LOVE THE BLUE.</h2>
+    <p>
+        CITY Sport Store - Nơi kết nối niềm đam mê bóng đá.
+    </p>
+</section>
+
+{% endblock %}

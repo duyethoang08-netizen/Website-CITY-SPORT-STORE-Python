@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="order-detail-container">
+
+    <div class="page-heading">
+        <h1>CHI TIẾT ĐƠN HÀNG</h1>
+        <p>Thông tin chi tiết đơn hàng CITY Sport Store</p>
+    </div>
+
+    <!-- THÔNG TIN ĐƠN HÀNG -->
+    <div class="order-info">
+
+        <h2>Thông tin khách hàng</h2>
+
+        <div class="info-row">
+            <span>Mã đơn hàng</span>
+            <strong>#{{ order.id }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Khách hàng</span>
+            <strong>{{ order.customer }}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Tổng giá trị</span>
+            <strong class="total-price">
+                {{ "{:,.0f}".format(order.total) }} VNĐ
+            </strong>
+        </div>
+
+    </div>
+
+    <!-- DANH SÁCH SẢN PHẨM -->
+    <div class="order-products">
+
+        <h2>Sản phẩm đã đặt</h2>
+
+        <div class="table-responsive">
+
+            <table class="order-table">
+
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in items %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.name or "Sản phẩm đã bị xóa" }}
+                        </td>
+
+                        <td>{{ item.quantity }}</td>
+
+                        <td>
+                            {{ "{:,.0f}".format(item.price) }} VNĐ
+                        </td>
+
+                        <td class="price">
+                            {{ "{:,.0f}".format(item.price * item.quantity) }} VNĐ
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            Đơn hàng chưa có dữ liệu sản phẩm.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- TỔNG THANH TOÁN -->
+    <div class="order-total">
+
+        <span>TỔNG THANH TOÁN</span>
+
+        <h2>
+            {{ "{:,.0f}".format(order.total) }} VNĐ
+        </h2>
+
+    </div>
+
+    <a href="{{ url_for('admin') }}" class="back-button">
+        ← QUAY LẠI QUẢN TRỊ
+    </a>
+
+</div>
+
+{% endblock %}

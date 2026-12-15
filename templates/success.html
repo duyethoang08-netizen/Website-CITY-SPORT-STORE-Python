@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}Đặt hàng thành công | CITY Sport Store{% endblock %}
+
+{% block content %}
+
+<section class="success-page">
+
+    <div class="success-box">
+
+        <div class="success-icon">✓</div>
+
+        <p class="success-label">ORDER CONFIRMED</p>
+
+        <h2>ĐẶT HÀNG THÀNH CÔNG!</h2>
+
+        <p>
+            Cảm ơn bạn đã lựa chọn CITY SPORT STORE.
+        </p>
+
+        <div class="order-info">
+
+            <p>
+                <strong>Mã đơn hàng:</strong>
+                #{{ order_id }}
+            </p>
+
+            <p>
+                <strong>Tổng thanh toán:</strong>
+                {{ "{:,.0f}".format(total) }} VNĐ
+            </p>
+
+            <p>
+                <strong>Trạng thái:</strong>
+                Đã ghi nhận
+            </p>
+
+        </div>
+
+        <p>
+            Đơn hàng của bạn đã được lưu vào hệ thống.
+        </p>
+
+        <a href="{{ url_for('home') }}">
+            <button type="button">
+                TIẾP TỤC MUA SẮM
+            </button>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
