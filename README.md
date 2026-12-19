@@ -47,7 +47,7 @@ CITY_SPORT_STORE/
         ├── logo-city.png
         ├── home.jpg
         ├── away.jpg
-        └── training.jpg
+        └── khăn.jpg
 ```
 
 ## 3. Chức năng khách hàng
