@@ -1,5 +1,5 @@
-## CITY SPORT STORE
-## WEBSITE BÁN SẢN PHẨM THỂ THAO MANCHESTER CITY
+# CITY SPORT STORE
+# WEBSITE BÁN SẢN PHẨM THỂ THAO MANCHESTER CITY
 
 Dự án cá nhân thuộc nội dung 5.2: Lập trình web cơ bản: Frontend/Backend và Flask
 
@@ -10,8 +10,6 @@ Mã sinh viên: B26DCCN129
 Lớp: T26CQHT01-B
 
 Giảng viên hướng dẫn: Nguyễn Quang Huy
-
-# CITY SPORT STORE
 
 Website bán sản phẩm thể thao theo chủ đề Manchester City, được xây dựng bằng Python Flask và SQLite.
 
