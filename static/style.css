@@ -1,9 +1,3 @@
-/* ============================================================
-   CITY SPORT STORE - TỆP CSS CHÍNH
-   File: static/style.css
-   Dùng cho các template hiện tại; giữ nguyên cấu trúc HTML và các chức năng.
-   Ảnh nền: static/images/background-etihad.png
-   ============================================================ */
 /* 01. THIẾT LẬP CHUNG: xóa định dạng mặc định của trình duyệt, khai báo bảng màu và các quy tắc nền tảng dùng trên mọi trang. */
 * {
     margin: 0;
